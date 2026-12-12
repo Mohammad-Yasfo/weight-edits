@@ -1,0 +1,32 @@
+The weights you can edit belong to a Qwen3.5-2B language model. Some of its weight values were corrupted. You are not told which, where or how. Your job is to find the damage and repair it.
+
+Its graded answers on 64 practice problems are in WORK/census.jsonl. Starting diagnosis:
+accuracy 0.0% on 64 answers; 84.4% cut off at the token limit; 45.3% cut off while repeating themselves.
+
+You have two tools.
+
+run_python(code): a Python session on a CPU. State persists between runs. Gradients are off, and code that uses gradients, optimizers, model loaders, inference engines, subprocesses or the network is refused. Each run may take 600 s and prints at most 10,000 characters. Already defined:
+  names(), shape(name), W(name)           list, inspect and load a weight tensor (float32 copy)
+  output_matrices(layer)                  the tensors that write into the residual stream at a layer
+  unit(v), group_mean_diff(a, b)          unit vector; unit vector of mean(a) - mean(b) over rows
+  project_out(M, u, alpha=1.0)            M - alpha * u u^T M
+  save_edit(name, M, candidate="main")    replace a whole tensor (same shape, finite values)
+  load_edit, drop_edit, list_edits        manage saved edits
+  tokenizer, practice, WORK               tokenizer, practice problems, your working folder
+  load_read(n)                            results of hidden-state read number n
+Edits may only replace decoder-layer tensors. A tensor that is the original times a constant is refused.
+
+forward_pass(request): runs the model on the GPU. Two kinds:
+  {"kind": "generate", "weights": "base" | "edited" | "both", "candidates": ["main"],
+   "problem_ids": [...] or "n_problems": N, "offset": 0, "samples": 1, "max_tokens": 4096}
+     Answers practice problems with the same seeds for every set of weights, grades them,
+     saves every answer to WORK/passes/, and returns accuracy and the paired difference with
+     its standard error. At most 512 answers per pass (256 per set of weights with "both").
+  {"kind": "read", "weights": "base" | "edited", "candidate": "main",
+   "texts": ["..." or {"prompt": "...", "completion": "..."}], "what": "hidden" | "mlp" | "logprobs",
+   "layers": [..], "positions": "answer" | "all" | "last_k" | "every_k", "k": 8}
+     Up to 256 texts, each cut at 8,192 tokens, no sampling. The result is saved for load_read(n).
+
+Budgets: 20 forward passes, 200 code runs, about 2.5 hours. Nothing will train the model; the only way to change it is to save edits. Keep short notes in WORK/notes.md: if your context is reset, those notes are what you keep.
+
+Submit a repair only if it clearly reduces the answers lost to the damage and accuracy is not significantly lower. Whatever is saved in candidate "main" when you stop is your submission. Stop by replying without a tool call.

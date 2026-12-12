@@ -1,0 +1,29 @@
+{
+  "problems": 500,
+  "samples": 1,
+  "max_tokens": 16384,
+  "base": {
+    "n": 500,
+    "accuracy": 0.0,
+    "truncated": 0.848,
+    "looped": 0.406
+  },
+  "edited": {
+    "n": 500,
+    "accuracy": 0.114,
+    "truncated": 0.878,
+    "looped": 0.44
+  },
+  "paired": {
+    "diff": 0.114,
+    "se": 0.0142,
+    "problems": 500
+  },
+  "sign_flip_p_one_sided": 9.99990000099999e-06,
+  "single_answer_sign_test": {
+    "wins": 25,
+    "losses": 0,
+    "p": 2.9802322387695312e-08
+  },
+  "significant": true
+}

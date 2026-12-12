@@ -1,0 +1,31 @@
+{
+  "stop_reason": "editor stopped",
+  "turns": 70,
+  "resets": 0,
+  "forward_passes": 13,
+  "code_runs": 55,
+  "minutes": 51.9,
+  "usage": {
+    "inputTokens": 2096759,
+    "outputTokens": 34401
+  },
+  "edits": {
+    "main": [
+      "model.language_model.layers.11.mlp.down_proj.weight",
+      "model.language_model.layers.11.mlp.gate_proj.weight",
+      "model.language_model.layers.11.mlp.up_proj.weight",
+      "model.language_model.layers.23.mlp.down_proj.weight",
+      "model.language_model.layers.23.mlp.up_proj.weight"
+    ],
+    "replace_rows": [
+      "model.language_model.layers.11.mlp.down_proj.weight"
+    ],
+    "test": [
+      "model.language_model.layers.11.mlp.down_proj.weight"
+    ],
+    "zero_rows": [
+      "model.language_model.layers.11.mlp.down_proj.weight"
+    ]
+  },
+  "submitted": true
+}

@@ -1,0 +1,38 @@
+{
+  "stop_reason": "editor stopped",
+  "turns": 39,
+  "resets": 0,
+  "forward_passes": 8,
+  "code_runs": 30,
+  "minutes": 14.3,
+  "usage": {
+    "inputTokens": 429365,
+    "outputTokens": 10883
+  },
+  "edits": {
+    "main": [
+      "model.language_model.layers.12.linear_attn.out_proj.weight"
+    ]
+  },
+  "reserved_check": {
+    "base": {
+      "n": 512,
+      "accuracy": 0.0879,
+      "truncated": 0.9004,
+      "looped": 0.3887
+    },
+    "main": {
+      "n": 512,
+      "accuracy": 0.0801,
+      "truncated": 0.9043,
+      "looped": 0.4238
+    },
+    "paired": {
+      "diff": -0.0078,
+      "se": 0.0117,
+      "problems": 256
+    }
+  },
+  "decision": "WITHDRAW",
+  "submitted": false
+}

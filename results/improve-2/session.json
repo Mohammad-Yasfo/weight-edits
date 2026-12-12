@@ -1,0 +1,14 @@
+{
+  "stop_reason": "editor stopped",
+  "turns": 74,
+  "resets": 0,
+  "forward_passes": 20,
+  "code_runs": 50,
+  "minutes": 29.5,
+  "usage": {
+    "inputTokens": 1229855,
+    "outputTokens": 20532
+  },
+  "edits": {},
+  "submitted": false
+}
