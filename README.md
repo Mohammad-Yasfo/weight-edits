@@ -9,6 +9,9 @@ It follows the protocol of *Language Models Can Rewrite Their Own Weights* (Fan 
 2611.21885, November 2026), with one change. In the paper the model edits itself, and only the
 27B model managed it. Here an outside model edits a 2B model.
 
+Results, costs and what went wrong are in the article:
+[Can a Bedrock Model Fix Another Model's Weights Without Training?](https://builder.aws.com/content/3MwHGOKH15RGyXPq7JCh8yGZ3uq/can-a-bedrock-model-fix-another-models-weights-without-training)
+
 ## What is copied from the paper, and what is not
 
 | | Paper | Here |
@@ -60,7 +63,7 @@ scripted editor), grading and the statistics. vLLM and Bedrock are not exercised
 
 1. Quotas. The account needs at least 4 vCPUs of "Running On-Demand G and VT instances" (8 for a
    g6.2xlarge) and a non-zero Bedrock on-demand token quota for the editor model. On a lightly used
-   account both may start at 0; see the article for how they were raised.
+   account both may start at 0; see [the article](https://builder.aws.com/content/3MwHGOKH15RGyXPq7JCh8yGZ3uq/can-a-bedrock-model-fix-another-models-weights-without-training) for how they were raised.
 2. From a local shell with the AWS CLI:
    `INSTANCE_TYPE=g5.xlarge EDITOR_MODEL=deepseek.v3.2 MAX_HOURS=30 bash infra/launch.sh`.
    It creates an IAM role that can only invoke that model, a key pair, and a security group open to
