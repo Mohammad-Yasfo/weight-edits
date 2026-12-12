@@ -1,0 +1,15 @@
+{
+  "source": "agentica-org/DeepScaleR-Preview-Dataset/deepscaler.json",
+  "source_sha256": "4e9e7b18248d982b4498a54a6bdb37b1bb653cf5f77bc309fa67a6c2533c8ba4",
+  "seed": 0,
+  "counts": {
+    "practice": 3000,
+    "reserved": 300,
+    "heldout": 500
+  },
+  "id_sha256": {
+    "practice": "d341b5d3ec06acb86f6c681242005cc6b5fee5817e2a07adc597f61a7c413eb3",
+    "reserved": "4083271724e75bc1ea9d170770953d54ded5378671fab65eb3f0f90add3e21ae",
+    "heldout": "0d196ef09bfc9602cfbf279c0da5595623dc26ff416b7655785b02ce82e55818"
+  }
+}
